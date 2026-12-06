@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Study with Perfect Mindset Mishra</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root { --p:#4f46e5; --bg:#f4f6fb; --card:#fff; --txt:#1e293b; --mut:#64748b; --bdr:#e2e8f0; --ok:#16a34a; --err:#dc2626; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter','Noto Sans Devanagari',sans-serif; background:var(--bg); color:var(--txt); padding-bottom:76px; }
+    header { background:linear-gradient(135deg,#4f46e5,#6366f1); color:#fff; padding:12px 14px; position:sticky; top:0; z-index:99; box-shadow:0 2px 10px rgba(79,70,229,.2); }
+    header h1 { font-size:1.05rem; line-height:1.3; }
+    header small { opacity:.9; font-size:.72rem; }
+    .wrap { padding:12px; max-width:650px; margin:auto; }
+    .card { background:var(--card); border-radius:14px; padding:14px; margin-bottom:12px; border:1px solid var(--bdr); box-shadow:0 2px 6px rgba(0,0,0,.04); }
+    h3 { font-size:.98rem; margin-bottom:8px; }
+    label { display:block; font-size:.82rem; font-weight:600; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--bdr); font-size:.9rem; font-family:inherit; background:#f8fafc; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; width:100%; padding:10px 12px; border:none; border-radius:10px; font-size:.88rem; font-weight:600; cursor:pointer; font-family:inherit; }
+    .btn-p { background:var(--p); color:#fff; }
+    .btn-s { background:#eef2ff; color:var(--p); border:1px solid #c7d2fe; }
+    .btn-ok { background:var(--ok); color:#fff; }
+    .btn-err { background:#fee2e2; color:var(--err); }
+    .btn-sm { width:auto; padding:6px 10px; font-size:.76rem; border-radius:8px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+    .qa { background:#f8fafc; border-left:4px solid var(--p); border-radius:10px; padding:10px 12px; margin-top:8px; position:relative; }
+    .qa-q { font-weight:700; font-size:.9rem; padding-right:24px; margin-bottom:4px; color:#1e1b4b; }
+    .qa-a { font-size:.86rem; line-height:1.5; white-space:pre-line; color:#334155; }
+    .del { position:absolute; top:8px; right:8px; background:none; border:none; font-size:.95rem; cursor:pointer; }
+    .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; }
+    .chip { white-space:nowrap; padding:6px 12px; border-radius:99px; border:1px solid var(--bdr); background:#fff; font-size:.78rem; font-weight:600; cursor:pointer; }
+    .chip.active { background:var(--p); color:#fff; border-color:var(--p); }
+    .badge { display:inline-block; background:#e0e7ff; color:#3730a3; font-size:.7rem; padding:2px 8px; border-radius:99px; font-weight:600; }
+    .nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--bdr); display:flex; justify-content:space-around; padding:6px 0; z-index:99; }
+    .nav button { background:none; border:none; display:flex; flex-direction:column; align-items:center; font-size:.68rem; color:var(--mut); font-weight:600; cursor:pointer; padding:4px 6px; font-family:inherit; }
+    .nav button.active { color:var(--p); }
+    .nav button span { font-size:1.15rem; }
+    .tab { display:none; } .tab.active { display:block; }
+    .loader { display:none; text-align:center; padding:18px; }
+    .spin { width:32px; height:32px; border:4px solid #e2e8f0; border-top-color:var(--p); border-radius:50%; animation:sp .8s linear infinite; margin:0 auto 8px; }
+    @keyframes sp { to { transform:rotate(360deg); } }
+    .alert { padding:10px; border-radius:10px; font-size:.82rem; background:#fef3c7; color:#92400e; margin-bottom:10px; border:1px solid #fde68a; }
+    .item { border-bottom:1px solid var(--bdr); padding:10px 0; } .item:last-child { border-bottom:none; }
+    .pdf-ask { background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:12px; margin-top:12px; text-align:center; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>📖 Study with Perfect Mindset Mishra</h1>
+  <small>Page Scan • PDF • YouTube Notes • Reminders</small>
+</header>
+
+<div class="wrap">
+  <div id="keyAlert" class="alert" style="display:none;">⚠️ पहले <b>Settings</b> में जाकर अपनी फ्री Gemini API Key डालें।</div>
+
+  <!-- TAB 1: SCAN -->
+  <div id="tab-scan" class="tab active">
+    <div class="card">
+      <h3>1. पेज स्कैन करें या बाहर से PDF डालें</h3>
+      <div class="grid3">
+        <button class="btn btn-p" onclick="camIn.click()">📷 कैमरा</button>
+        <button class="btn btn-s" onclick="galIn.click()">🖼️ गैलरी</button>
+        <button class="btn btn-s" onclick="pdfIn.click()">📄 PDF</button>
+      </div>
+      <input type="file" id="camIn" accept="image/*" capture="environment" hidden onchange="pickFile(event,'img')" />
+      <input type="file" id="galIn" accept="image/*" hidden onchange="pickFile(event,'img')" />
+      <input type="file" id="pdfIn" accept="application/pdf" hidden onchange="pickFile(event,'pdf')" />
+
+      <div id="fileBox" style="display:none; margin-top:12px; text-align:center;">
+        <img id="imgPrev" style="max-width:100%; max-height:220px; border-radius:10px; display:none; margin:auto;" />
+        <p id="pdfName" style="font-weight:600; color:var(--p); display:none; padding:10px; background:#eef2ff; border-radius:8px;"></p>
+        <button class="btn btn-ok" style="margin-top:10px;" onclick="analyzeFile()">✨ Important Q&A निकालें</button>
+      </div>
+    </div>
+
+    <div id="loader" class="card loader"><div class="spin"></div><p style="font-weight:600; color:var(--p);">AI पढ़ रहा है...</p></div>
+
+    <div id="resBox" class="card" style="display:none;">
+      <h3>2. निकाले गए Important Q&A</h3>
+      <label>Subject चुनें:</label><select id="scanSubject"></select>
+      <label>Topic का नाम:</label><input type="text" id="noteTitle" placeholder="जैसे: सौर मंडल / प्रतिशत" />
+      <div id="qaList"></div>
+      <div class="grid2" style="margin-top:12px;">
+        <button class="btn btn-ok" onclick="saveNote()">💾 Save करें</button>
+        <button class="btn btn-p" onclick="exportSinglePDF(currentQAs, noteTitle.value||'Study_Notes', scanSubject.value)">📄 PDF बनाएं</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: YOUTUBE / VIDEO TO TEXT -->
+  <div id="tab-yt" class="tab">
+    <div class="card">
+      <h3>🎬 YouTube / Video की सारी बातें लिखें</h3>
+      <label>तरीका 1: YouTube वीडियो का लिंक डालें</label>
+      <input type="text" id="ytUrlIn" placeholder="https://youtube.com/watch?v=... या youtu.be/..." />
+      <button class="btn btn-p" style="margin-top:8px;" onclick="processYouTubeLink()">✨ वीडियो की बातें लिखें</button>
+
+      <label style="margin-top:14px;">तरीका 2: डाउनलोड किया Video / Audio चुनें (18MB तक)</label>
+      <button class="btn btn-s" onclick="vidIn.click()">🎥 Video / Audio फाइल अपलोड करें</button>
+      <input type="file" id="vidIn" accept="video/*,audio/*" hidden onchange="processMediaFile(event)" />
+
+      <label style="margin-top:14px;">तरीका 3: या वीडियो का Transcript पेस्ट करें</label>
+      <textarea id="ytRawText" rows="3" placeholder="अगर वीडियो लंबा हो तो यहाँ Transcript पेस्ट करें..."></textarea>
+      <button class="btn btn-s" style="margin-top:6px;" onclick="processTranscriptText()">📝 Transcript से नोट्स लिखें</button>
+    </div>
+
+    <div id="ytLoader" class="card loader"><div class="spin"></div><p style="font-weight:600; color:var(--p);">AI वीडियो में बोली गई बातें लिख रहा है...</p></div>
+
+    <div id="ytResBox" class="card" style="display:none;">
+      <h3>📝 वीडियो में बोली गई बातें (लिखित रूप में)</h3>
+      <label>Subject चुनें:</label><select id="ytSubject"></select>
+      <label>Video Topic:</label><input type="text" id="ytTitle" placeholder="वीडियो का नाम" />
+      <label>लिखा हुआ टेक्स्ट (आप इसे एडिट भी कर सकते हैं):</label>
+      <textarea id="ytWrittenOut" rows="9" style="line-height:1.55;"></textarea>
+
+      <div class="pdf-ask">
+        <p style="font-weight:700; font-size:.9rem; margin-bottom:8px;">क्या आप इन लिखी हुई बातों का PDF बनाना चाहते हैं?</p>
+        <div class="grid2">
+          <button class="btn btn-p" onclick="makeYouTubePDF()">📄 हाँ, PDF बनाएं</button>
+          <button class="btn btn-ok" onclick="saveYouTubeNote()">💾 नहीं, सिर्फ Save करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SAVED SUBJECTS -->
+  <div id="tab-saved" class="tab">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0;">📚 मेरे Subjects & Notes</h3>
+        <button class="btn btn-s btn-sm" onclick="exportSubjectPDF()">📄 Subject PDF</button>
+      </div>
+      <div id="subChips" class="chips"></div>
+      <button class="btn btn-s" style="margin-bottom:10px;" onclick="manualBox.style.display=manualBox.style.display==='none'?'block':'none'">✍️ खुद से नया Note लिखें</button>
+      <div id="manualBox" style="display:none; padding:10px; background:#f8fafc; border-radius:10px; margin-bottom:10px;">
+        <label>Subject:</label><select id="manSub"></select>
+        <label>Topic:</label><input type="text" id="manTitle" placeholder="Topic का नाम" />
+        <label>Question / Heading:</label><input type="text" id="manQ" placeholder="सवाल या मुख्य बिंदु" />
+        <label>Answer / Details:</label><textarea id="manA" rows="3" placeholder="यहाँ विस्तार से लिखें..."></textarea>
+        <button class="btn btn-ok" style="margin-top:8px;" onclick="saveManual()">💾 Note जोड़ें</button>
+      </div>
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: REMINDERS -->
+  <div id="tab-rem" class="tab">
+    <div class="card">
+      <h3>⏰ Study Reminder सेट करें</h3>
+      <label>क्या पढ़ना है?</label><input type="text" id="remTitle" placeholder="जैसे: विज्ञान Chapter 3 Revise" />
+      <label>Subject:</label><select id="remSub"></select>
+      <label>तारीख और समय:</label><input type="datetime-local" id="remTime" />
+      <button class="btn btn-p" style="margin-top:12px;" onclick="addReminder()">🔔 Reminder लगाएं</button>
+      <p style="font-size:.75rem; color:var(--mut); margin-top:6px;">💡 ऐप बंद होने पर भी अलार्म के लिए <b>"📅 Calendar"</b> दबाएं।</p>
+    </div>
+    <div class="card"><h3>📋 आपके Reminders</h3><div id="remList"></div></div>
+  </div>
+
+  <!-- TAB 5: SETTINGS -->
+  <div id="tab-set" class="tab">
+    <div class="card">
+      <h3>⚙️ ऐप और Subject सेटिंग्स</h3>
+      <label>Google Gemini API Key:</label><input type="password" id="apiKeyIn" placeholder="AIzaSy..." />
+      <label>भाषा (Language):</label>
+      <select id="langIn">
+        <option value="auto">ऑटो (हिंदी / English)</option>
+        <option value="hindi">केवल हिंदी (Hindi)</option>
+        <option value="english">केवल अंग्रेज़ी (English)</option>
+      </select>
+      <label>एक पेज से कितने सवाल निकालें?</label>
+      <select id="cntIn">
+        <option value="2-4">2 से 4 Important सवाल</option>
+        <option value="5-7">5 से 7 सवाल</option>
+        <option value="all">सभी मुख्य बिंदु (Detailed)</option>
+      </select>
+      <button class="btn btn-p" style="margin-top:12px;" onclick="saveSettings()">💾 Settings सेव करें</button>
+    </div>
+    <div class="card">
+      <h3>➕ नया Subject जोड़ें</h3>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="newSubIn" placeholder="जैसे: इतिहास, Reasoning..." />
+        <button class="btn btn-ok btn-sm" onclick="addSubject()">जोड़ें</button>
+      </div>
+      <div id="subManage" style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="active" onclick="goTab('scan',this)"><span>📷</span>Scan</button>
+  <button onclick="goTab('yt',this)"><span>🎬</span>YouTube</button>
+  <button onclick="goTab('saved',this)"><span>📚</span>Subjects</button>
+  <button onclick="goTab('rem',this)"><span>⏰</span>Reminder</button>
+  <button onclick="goTab('set',this)"><span>⚙️</span>Settings</button>
+</nav>
+
+<script>
+const DEF_SUBS = ["सामान्य ज्ञान (GK)", "विज्ञान (Science)", "गणित (Math)", "हिंदी", "English", "अन्य"];
+let subjects = JSON.parse(localStorage.getItem('ss_subs')) || DEF_SUBS;
+let notes = JSON.parse(localStorage.getItem('ss_notes')) || [];
+let reminders = JSON.parse(localStorage.getItem('ss_rems')) || [];
+let activeFilter = 'ALL';
+let currentFile = { base64: null, mime: null };
+let currentQAs = [];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+window.onload = () => {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  apiKeyIn.value = localStorage.getItem('ss_key') || '';
+  langIn.value = localStorage.getItem('ss_lang') || 'auto';
+  cntIn.value = localStorage.getItem('ss_cnt') || '2-4';
+  checkKey(); renderSubjects(); renderNotes(); renderReminders();
+  setInterval(checkReminders, 20000);
+};
+
+function checkKey() { keyAlert.style.display = localStorage.getItem('ss_key') ? 'none' : 'block'; }
+
+function goTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'saved') renderNotes();
+}
+
+function renderSubjects() {
+  const opts = subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  scanSubject.innerHTML = opts; manSub.innerHTML = opts; remSub.innerHTML = opts; ytSubject.innerHTML = opts;
+  subChips.innerHTML = `<button class="chip ${activeFilter==='ALL'?'active':''}" onclick="setFilter('ALL')">सभी (${notes.length})</button>` +
+    subjects.map(s => `<button class="chip ${activeFilter===s?'active':''}" onclick="setFilter('${esc(s)}')">${esc(s)}</button>`).join('');
+  subManage.innerHTML = subjects.map((s,i) => `<span class="badge">${esc(s)} ${subjects.length>1?`<b style="cursor:pointer;margin-left:4px;" onclick="delSubject(${i})">×</b>`:''}</span>`).join('');
+}
+
+function setFilter(s) { activeFilter = s; renderSubjects(); renderNotes(); }
+function addSubject() {
+  const v = newSubIn.value.trim(); if (!v || subjects.includes(v)) return;
+  subjects.push(v); localStorage.setItem('ss_subs', JSON.stringify(subjects));
+  newSubIn.value = ''; renderSubjects();
+}
+function delSubject(i) {
+  if (!confirm('यह Subject हटाएं?')) return;
+  subjects.splice(i, 1); localStorage.setItem('ss_subs', JSON.stringify(subjects)); renderSubjects();
+}
+function saveSettings() {
+  localStorage.setItem('ss_key', apiKeyIn.value.trim());
+  localStorage.setItem('ss_lang', langIn.value);
+  localStorage.setItem('ss_cnt', cntIn.value);
+  checkKey(); alert('✅ Settings सेव हो गईं!');
+}
+
+function pickFile(e, type) {
+  const file = e.target.files[0]; if (!file) return;
+  fileBox.style.display = 'block'; resBox.style.display = 'none';
+  if (type === 'pdf') {
+    if (file.size > 15*1024*1024) return alert('कृपया 15MB से छोटी PDF चुनें।');
+    imgPrev.style.display = 'none'; pdfName.style.display = 'block';
+    pdfName.textContent = '📄 चुनी गई PDF: ' + file.name;
+    const r = new FileReader();
+    r.onload = () => { currentFile = { base64: r.result.split(',')[1], mime: 'application/pdf' }; };
+    r.readAsDataURL(file);
+  } else {
+    pdfName.style.display = 'none'; imgPrev.style.display = 'block';
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'), sc = Math.min(1, 1500/img.width);
+        c.width = img.width*sc; c.height = img.height*sc;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const u = c.toDataURL('image/jpeg', 0.82);
+        imgPrev.src = u; currentFile = { base64: u.split(',')[1], mime: 'image/jpeg' };
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+}
+
+async function callGemini(parts) {
+  const key = localStorage.getItem('ss_key');
+  if (!key) throw new Error('पहले Settings में Gemini API Key डालें!');
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ parts }] })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.candidates[0].content.parts[0].text;
+}
+
+function getLangRule() {
+  const l = localStorage.getItem('ss_lang') || 'auto';
+  return l === 'hindi' ? 'Write strictly in Hindi.' : (l === 'english' ? 'Write in English.' : 'Write in the same language as the content (Hindi or English).');
+}
+
+async function analyzeFile() {
+  if (!currentFile.base64) return alert('पहले कोई फोटो या PDF चुनें!');
+  loader.style.display = 'block'; resBox.style.display = 'none';
+  const cnt = localStorage.getItem('ss_cnt') || '2-4';
+  const cntTxt = cnt === 'all' ? 'Extract all important exam-worthy Q&As.' : `Extract the top ${cnt} most important exam-worthy Questions and Answers.`;
+  const prompt = `Read this study page/PDF. ${cntTxt} ${getLangRule()} Return ONLY valid JSON: {"title":"Topic Title","qa":[{"q":"Question","a":"Answer"}]}`;
+  try {
+    let txt = await callGemini([{ text: prompt }, { inline_data: { mime_type: currentFile.mime, data: currentFile.base64 } }]);
+    const parsed = JSON.parse(txt.replace(/```json|```/g, '').trim());
+    currentQAs = parsed.qa || []; noteTitle.value = parsed.title || 'Study Notes';
+    renderCurrentQAs(); resBox.style.display = 'block';
+  } catch (err) { alert('Error: ' + err.message); }
+  finally { loader.style.display = 'none'; }
+}
+
+function renderCurrentQAs() {
+  qaList.innerHTML = currentQAs.map((x, i) => `
+    <div class="qa"><button class="del" onclick="currentQAs.splice(${i},1);renderCurrentQAs()">🗑️</button>
+    <div class="qa-q">Q${i+1}. ${esc(x.q)}</div><div class="qa-a"><b>Ans:</b> ${esc(x.a)}</div></div>`).join('');
+}
+
+function saveNote() {
+  if (!currentQAs.length) return;
+  notes.unshift({ id: Date.now(), subject: scanSubject.value, title: noteTitle.value.trim()||'Untitled', date: new Date().toLocaleDateString('hi-IN'), qa: currentQAs });
+  localStorage.setItem('ss_notes', JSON.stringify(notes));
+  alert('✅ Note सेव हो गया!'); renderSubjects();
+}
+
+// YOUTUBE / VIDEO TO WRITTEN NOTES
+function normalizeYtUrl(url) {
+  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([a-zA-Z0-9_-]{11})/);
+  return m ? `https://www.youtube.com/watch?v=${m[1]}` : url;
+}
+
+async function runYtPrompt(parts, fallbackMsg) {
+  ytLoader.style.display = 'block'; ytResBox.style.display = 'none';
+  try {
+    const txt = await callGemini(parts);
+    const lines = txt.trim().split('\n');
+    ytTitle.value = lines[0].replace(/[#*]/g, '').slice(0, 60) || 'YouTube Video Notes';
+    ytWrittenOut.value = txt.trim();
+    ytResBox.style.display = 'block';
+  } catch (err) {
+    alert((fallbackMsg ? fallbackMsg + '\n\n' : '') + 'Error: ' + err.message);
+  } finally { ytLoader.style.display = 'none'; }
+}
+
+function processYouTubeLink() {
+  const raw = ytUrlIn.value.trim();
+  if (!raw.includes('youtu')) return alert('सही YouTube लिंक डालें!');
+  const url = normalizeYtUrl(raw);
+  const prompt = `Listen/watch this YouTube video carefully and write down EVERYTHING spoken and taught in the video in clear, well-structured written notes (first line as a short Title). Include every point explained in the video. ${getLangRule()}`;
+  runYtPrompt([{ file_data: { file_uri: url } }, { text: prompt }], 'अगर YouTube लिंक डायरेक्ट काम न करे, तो नीचे तरीका 2 (Video/Audio अपलोड) या तरीका 3 (Transcript पेस्ट) इस्तेमाल करें।');
+}
+
+function processMediaFile(e) {
+  const file = e.target.files[0]; if (!file) return;
+  if (file.size > 18*1024*1024) return alert('कृपया 18MB से छोटी Video/Audio फाइल चुनें।');
+  const r = new FileReader();
+  r.onload = () => {
+    const prompt = `Listen to this video/audio completely and write down EVERYTHING spoken in it as clear, detailed written study notes (first line as a short Title). ${getLangRule()}`;
+    runYtPrompt([{ text: prompt }, { inline_data: { mime_type: file.type || 'video/mp4', data: r.result.split(',')[1] } }]);
+  };
+  r.readAsDataURL(file);
+}
+
+function processTranscriptText() {
+  const t = ytRawText.value.trim();
+  if (!t) return alert('पहले Transcript पेस्ट करें!');
+  const prompt = `Clean up and organize everything spoken in this video transcript into complete, readable written study notes (first line as a short Title). Do not miss any important point. ${getLangRule()}\n\nTranscript:\n${t}`;
+  runYtPrompt([{ text: prompt }]);
+}
+
+function saveYouTubeNote() {
+  const txt = ytWrittenOut.value.trim(); if (!txt) return;
+  notes.unshift({ id: Date.now(), subject: ytSubject.value, title: ytTitle.value.trim()||'Video Notes', date: new Date().toLocaleDateString('hi-IN'), qa: [{ q: '🎬 Video Written Notes', a: txt }] });
+  localStorage.setItem('ss_notes', JSON.stringify(notes));
+  alert('✅ Video Notes "' + ytSubject.value + '" में सेव हो गए!');
+  renderSubjects();
+}
+
+function makeYouTubePDF() {
+  const txt = ytWrittenOut.value.trim(); if (!txt) return;
+  saveYouTubeNote();
+  exportSinglePDF([{ q: '🎬 Video में बोली गई बातें', a: txt }], ytTitle.value.trim()||'Video_Notes', ytSubject.value);
+}
+
+function saveManual() {
+  const q = manQ.value.trim(), a = manA.value.trim(); if (!q || !a) return alert('सवाल और जवाब लिखें!');
+  notes.unshift({ id: Date.now(), subject: manSub.value, title: manTitle.value.trim()||q, date: new Date().toLocaleDateString('hi-IN'), qa: [{ q, a }] });
+  localStorage.setItem('ss_notes', JSON.stringify(notes));
+  manTitle.value = manQ.value = manA.value = ''; manualBox.style.display = 'none';
+  renderSubjects(); renderNotes();
+}
+
+function renderNotes() {
+  const list = activeFilter === 'ALL' ? notes : notes.filter(n => n.subject === activeFilter);
+  if (!list.length) { savedList.innerHTML = '<p style="color:var(--mut);text-align:center;padding:16px;">इस Subject में अभी कोई Note नहीं है।</p>'; return; }
+  savedList.innerHTML = list.map(n => `
+    <div class="item">
+      <div style="display:flex;justify-content:space-between;align-items:start;">
+        <div><span class="badge">${esc(n.subject)}</span><h4 style="margin-top:4px;">${esc(n.title)}</h4><small style="color:var(--mut);">${n.date}</small></div>
+        <div style="display:flex;gap:4px;"><button class="btn btn-s btn-sm" onclick="exportById(${n.id})">📄 PDF</button><button class="btn btn-err btn-sm" onclick="delNote(${n.id})">🗑️</button></div>
+      </div>
+      ${n.qa.map((q,i)=>`<div class="qa"><div class="qa-q">${esc(q.q)}</div><div class="qa-a">${esc(q.a)}</div></div>`).join('')}
+    </div>`).join('');
+}
+
+function delNote(id) {
+  if (!confirm('हटाएं?')) return;
+  notes = notes.filter(n => n.id !== id); localStorage.setItem('ss_notes', JSON.stringify(notes));
+  renderSubjects(); renderNotes();
+}
+function exportById(id) { const n = notes.find(x => x.id === id); if (n) exportSinglePDF(n.qa, n.title, n.subject); }
+
+function exportSinglePDF(qas, title, sub) {
+  const el = document.createElement('div');
+  el.style.padding = '18px'; el.style.fontFamily = 'Noto Sans Devanagari, sans-serif';
+  el.innerHTML = `<h2 style="color:#4f46e5;">Study with Perfect Mindset Mishra</h2><h3 style="margin:6px 0;">${esc(title)}</h3><p style="color:#64748b;margin-bottom:12px;">Subject: ${esc(sub)}</p>` +
+    qas.map((x,i) => `<div style="margin-bottom:10px;padding:10px;border-left:3px solid #4f46e5;background:#f8fafc;"><b>${i+1}. ${esc(x.q)}</b><div style="white-space:pre-line;margin-top:4px;">${esc(x.a)}</div></div>`).join('');
+  html2pdf().set({ margin:10, filename: title.replace(/\s+/g,'_') + '.pdf', html2canvas:{scale:2}, jsPDF:{unit:'mm',format:'a4'} }).from(el).save();
+}
+
+function exportSubjectPDF() {
+  const list = activeFilter === 'ALL' ? notes : notes.filter(n => n.subject === activeFilter);
+  if (!list.length) return alert('कोई Note नहीं है!');
+  exportSinglePDF(list.flatMap(n => n.qa), activeFilter === 'ALL' ? 'All_Notes' : activeFilter, activeFilter);
+}
+
+async function addReminder() {
+  const title = remTitle.value.trim(), time = remTime.value;
+  if (!title || !time) return alert('Topic और समय चुनें!');
+  if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission();
+  reminders.push({ id: Date.now(), title, sub: remSub.value, time, done: false });
+  localStorage.setItem('ss_rems', JSON.stringify(reminders)); remTitle.value = '';
+  renderReminders(); alert('✅ Reminder लग गया!');
+}
+
+function renderReminders() {
+  if (!reminders.length) { remList.innerHTML = '<p style="color:var(--mut);text-align:center;">कोई Reminder नहीं है।</p>'; return; }
+  remList.innerHTML = reminders.map((r,i) => {
+    const dt = new Date(r.time), ct = dt.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+    const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('📖 '+r.title)}&details=${encodeURIComponent('Subject: '+r.sub)}&dates=${ct}/${ct}`;
+    return `<div class="item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div><span class="badge">${esc(r.sub)}</span><div style="font-weight:600;margin-top:4px;">${esc(r.title)}</div><small style="color:var(--mut);">🕒 ${dt.toLocaleString('hi-IN')}</small></div>
+      <div style="display:flex;gap:4px;"><a href="${gcal}" target="_blank" class="btn btn-s btn-sm" style="text-decoration:none;">📅 Calendar</a><button class="btn btn-err btn-sm" onclick="reminders.splice(${i},1);localStorage.setItem('ss_rems',JSON.stringify(reminders));renderReminders()">🗑️</button></div>
+    </div>`;
+  }).join('');
+}
+
+function checkReminders() {
+  const now = Date.now();
+  reminders.forEach(r => {
+    if (!r.done && new Date(r.time).getTime() <= now) {
+      r.done = true; localStorage.setItem('ss_rems', JSON.stringify(reminders));
+      if ('Notification' in window && Notification.permission === 'granted') new Notification('📖 Reminder: ' + r.sub, { body: r.title });
+      else alert('⏰ Study Reminder (' + r.sub + '): ' + r.title);
+    }
+  });
+}
+</script>
+</body>
+</html>
