@@ -1,0 +1,9 @@
+{
+  "name": "Study with Perfect Mindset Mishra",
+  "short_name": "Perfect Mindset",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait"
+}
