@@ -286,13 +286,15 @@ function pickFile(e, type) {
 async function callGemini(parts) {
   const key = localStorage.getItem('ss_key');
   if (!key) throw new Error('पहले Settings में Gemini API Key डालें!');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts }] })
   });
   const data = await res.json();
-  if (data.error) throw new Error(data.error.message);
-  return data.candidates[0].content.parts[0].text;
+  if (!res.ok || data.error) throw new Error(data.error?.message || 'API Request failed');
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) throw new Error('AI से कोई जवाब नहीं मिला। कृपया दोबारा कोशिश करें।');
+  return text;
 }
 
 function getLangRule() {
@@ -308,7 +310,9 @@ async function analyzeFile() {
   const prompt = `Read this study page/PDF. ${cntTxt} ${getLangRule()} Return ONLY valid JSON: {"title":"Topic Title","qa":[{"q":"Question","a":"Answer"}]}`;
   try {
     let txt = await callGemini([{ text: prompt }, { inline_data: { mime_type: currentFile.mime, data: currentFile.base64 } }]);
-    const parsed = JSON.parse(txt.replace(/```json|```/g, '').trim());
+    const cleanTxt = txt.replace(/```json|```/gi, '').trim();
+    const jsonMatch = cleanTxt.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : cleanTxt);
     currentQAs = parsed.qa || []; noteTitle.value = parsed.title || 'Study Notes';
     renderCurrentQAs(); resBox.style.display = 'block';
   } catch (err) { alert('Error: ' + err.message); }
